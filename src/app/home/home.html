@@ -1,0 +1,15 @@
+<app-header 
+  (abrirCriarPokemon)="abrirModalCriarPokemon()" 
+  (buscarPokemon)="carrossel.onBuscarPokemon($event)">
+</app-header>
+<router-outlet></router-outlet>
+<app-carrossel #carrossel></app-carrossel>
+<!-- Modal -->
+<div class="modal-overlay" *ngIf="mostrarModalCriarPokemon">
+  <div class="modal-content">
+    <button class="close-btn" (click)="fecharModalCriarPokemon()">X</button>
+    <app-criar-pokemon></app-criar-pokemon>
+  </div>
+</div>
+
+<app-footer></app-footer>

@@ -1,1 +1,13 @@
 /* You can add global styles to this file, and also import other style files */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'primeicons/primeicons.css';
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech&display=swap');
+
+
+body {
+  font-family: 'Share Tech', sans-serif;
+  /* background-color: rgb(155, 158, 160); */
+  background:linear-gradient(60deg, rgb(71, 71, 71), rgb(255, 255, 255) );
+  background-repeat: no-repeat;
+}
+

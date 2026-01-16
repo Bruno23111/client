@@ -1,0 +1,22 @@
+.btn-mais{
+    border-radius: 50%;
+    margin-right: 20px;
+    background-color: rgb(122, 122, 151);
+    height: 40px;
+    width: 40px;
+    border: none;
+}
+
+.navbar-brand{
+    margin-left: 15px;
+    height: 50px;
+}
+
+.navbar-brand img{
+    height: 100%;
+}
+
+
+@media (max-width: 991px) {
+    
+}

@@ -1,0 +1,23 @@
+<div class="criar-pokemon">
+    <h2>Criar Novo Pokémon</h2>
+    <form (ngSubmit)="onSubmit()" #pokemonForm="ngForm">
+        <div class="mb-3">
+            <label for="nome" class="form-label">Nome:</label>
+            <input type="text" id="nome" class="form-control" required [(ngModel)]="newPokemon.nome" name="nome" />
+        </div>
+        <div class="mb-3">
+            <label for="tipo" class="form-label">Tipo:</label>
+            <input type="text" id="tipo" class="form-control" required [(ngModel)]="newPokemon.tipo" name="tipo" />
+        </div>
+        <div class="mb-3">
+            <label for="fotoPokemon" class="form-label">URL da Foto:</label>
+            <input type="text" id="fotoPokemon" class="form-control" required [(ngModel)]="newPokemon.fotoPokemon"
+                name="fotoPokemon" />
+        </div>
+        <div class="mb-3">
+            <label for="informacoes" class="form-label">Informações:</label>
+            <input type="text" id="informacoes" class="form-control" required [(ngModel)]="newPokemon.informacoes"
+                name="informacoes" />
+        </div>
+        <button type="submit" class="btn btn-primary">Criar Pokémon</button>
+    </form>

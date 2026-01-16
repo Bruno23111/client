@@ -1,0 +1,60 @@
+<div *ngIf="editPokemon" class="detalhe-overlay">
+  <div class="detalhe-card">
+    <h2>Editar Pokémon</h2>
+    <form (ngSubmit)="salvarEdicaoPokemon()">
+      <div class="detalhe-info">
+        <label>Nome:</label>
+        <input [(ngModel)]="editForm.nome" name="nome" class="form-control mb-2" />
+        <label>Tipo:</label>
+        <input [(ngModel)]="editForm.tipo" name="tipo" class="form-control mb-2" />
+        <label>Foto URL:</label>
+        <input [(ngModel)]="editForm.fotoPokemon" name="fotoPokemon" class="form-control mb-2" />
+        <label>Informações:</label>
+        <textarea [(ngModel)]="editForm.informacoes" name="informacoes" class="form-control mb-2"></textarea>
+      </div>
+      <div class="d-flex justify-content-center gap-2">
+        <button pButton type="submit" label="Salvar" class="p-button-success mr-2"></button>
+        <button pButton type="button" label="Cancelar" class="p-button-danger" (click)="fecharEditarPokemon()"></button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<p-confirmDialog></p-confirmDialog>
+
+<div *ngIf="selectedPokemon" class="detalhe-overlay">
+  <div class="detalhe-card">
+    <img [src]="selectedPokemon.fotoPokemon" [alt]="selectedPokemon.nome" class="detalhe-img" />
+    <div class="detalhe-info">
+      <h2>{{ selectedPokemon.nome }}</h2>
+      <p-tag [value]="selectedPokemon.tipo" [severity]="getSeverity(selectedPokemon.tipo)"></p-tag>
+      <p class="informacoes-pokemon">{{ selectedPokemon.informacoes }}</p>
+    </div>
+    <button pButton type="button" label="Fechar" class="p-button-danger mt-3" (click)="fecharDetalhesPokemon()"></button>
+  </div>
+</div>
+
+<div class="pokemon-grid">
+  <p-toast></p-toast>
+  
+  <div class="pokemon-card border border-surface rounded-border m-2 p-4" *ngFor="let pokemons of pokemons">
+    <div class="mb-4">
+      <div class="relative mx-auto">
+        <img [src]="pokemons.fotoPokemon" [alt]="pokemons.nome" class="w-full rounded-border" />
+        <p-tag [value]="pokemons.tipo" [severity]="getSeverity(pokemons.tipo)" class="absolute dark:!bg-surface-900"
+          [ngStyle]="{ 'left.px': 5, 'top.px': 5 }">
+        </p-tag>
+      </div>
+    </div>
+    <div class="flex justify-center items-center">
+      <div class="mb-4 font-medium text-center">{{ pokemons.nome }}</div>
+      <div class="botoes-content d-flex justify-content-center">
+        <button pButton type="button" icon="pi pi-eye" class="p-button-rounded p-button-info mr-2"
+          (click)="abrirDetalhesPokemon(pokemons)"></button>
+        <button pButton type="button" icon="pi pi-pencil" class="p-button-rounded p-button-warning mr-2"
+          (click)="abrirEditarPokemon(pokemons)"></button>
+        <button pButton type="button" icon="pi pi-trash" class="p-button-rounded p-button-danger"
+          (click)="abrirDeletarPokemon(pokemons)"></button>
+      </div>
+    </div>
+  </div>
